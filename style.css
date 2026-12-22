@@ -198,6 +198,7 @@ h1, h2, h3 { text-wrap: balance; }
   color: var(--muted);
 }
 .navlink[aria-current="page"], .navlink:hover { color: var(--fg); }
+.navlink.keep { white-space: nowrap; }
 .theme-btn { font: 600 12px/1 var(--f-mono); letter-spacing: 0.12em; }
 .theme-dot {
   width: 10px;
@@ -733,7 +734,9 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
   .ghost-serial { font-size: 150px; }
 }
 @media (max-width: 600px) {
-  .brand-txt small, .navlink { display: none; }
+  .brand-txt small, .navlink:not(.keep) { display: none; }
+  .navlink.keep { padding: 8px 4px; font-size: 13px; }
+  .topnav { gap: 6px; }
   .brand-txt b { font-size: 18px; }
   .topnav .btn { padding: 8px 11px; }
   .hero { padding: 22px 18px 18px; }
